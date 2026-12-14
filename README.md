@@ -1,3 +1,5 @@
+<p align="center"><a href="https://github.com/NeuroKai"><img src="https://raw.githubusercontent.com/NeuroKai/NeuroKai/main/brand/social-catalog-guard.svg" alt="music-catalog-guard | NeuroKai" width="100%"></a></p>
+
 # NeuroKai Catalog Continuity
 
 Open-source music catalog migration auditor and AI agent skill. Compare catalog snapshots, detect metadata discrepancies and identify migration risks with reproducible evidence reports.
