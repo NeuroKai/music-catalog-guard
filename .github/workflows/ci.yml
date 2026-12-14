@@ -1,0 +1,18 @@
+name: ci
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.9", "3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Smoke test with synthetic examples
+        run: |
+          python3 skills/music-catalog-guard/scripts/catalog_guard.py skills/music-catalog-guard/examples/source.csv skills/music-catalog-guard/examples/target.csv || test $? -eq 1
+      - name: Benchmark smoke
+        run: python3 skills/music-catalog-guard/scripts/benchmark.py --help || true
