@@ -42,6 +42,27 @@ The auditor matches a normalized ISRC and a zero-padded barcode. It checks ASCII
 
 Python 3.9+, no dependencies for the core auditor. Run the regression suite from the repository root with `python3 -m unittest discover -s tests -v`.
 
+## Is the single missing if the album track is still there?
+
+The [source](skills/music-catalog-guard/examples/shared-isrc.csv) lists the same
+recording twice, once as a single and once on an album. Both rows share the
+title, artist and ISRC. The [target](skills/music-catalog-guard/examples/target.csv)
+contains only the album track. Try this from the repository root.
+
+```bash
+python3 skills/music-catalog-guard/scripts/catalog_guard.py \
+  skills/music-catalog-guard/examples/shared-isrc.csv \
+  skills/music-catalog-guard/examples/target.csv
+```
+
+Expect exit 1 and `review_required`. Source record 2 matches target record 1.
+Source record 1, the single, is `missing_from_target`. Its
+`same_isrc_other_release_candidates: [1]` points to the album track in the
+target. Record numbers start at 1 after the header.
+
+Check the single's barcode in the destination delivery report before taking
+any action. An album match alone cannot confirm delivery of the single.
+
 ## Agent skill
 
 Installable skill in [`skills/music-catalog-guard`](skills/music-catalog-guard/SKILL.md), compatible with agents that support the SKILL.md format. Optional MCP integration is documented in [`skills/music-catalog-guard/MCP.md`](skills/music-catalog-guard/MCP.md).
