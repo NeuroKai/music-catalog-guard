@@ -22,13 +22,13 @@ def _check_digit(digits: str) -> int:
 def is_valid_upc(code: str) -> bool:
     """UPC-A: 12 digits, last one is the check digit."""
     code = (code or "").strip()
-    return len(code) == 12 and code.isdigit() and _check_digit(code[:-1]) == int(code[-1])
+    return len(code) == 12 and (code.isascii() and code.isdecimal()) and _check_digit(code[:-1]) == int(code[-1])
 
 
 def is_valid_ean13(code: str) -> bool:
     """EAN-13: 13 digits, last one is the check digit."""
     code = (code or "").strip()
-    if len(code) != 13 or not code.isdigit():
+    if len(code) != 13 or not (code.isascii() and code.isdecimal()):
         return False
     total = sum(int(ch) * (1 if i % 2 == 0 else 3) for i, ch in enumerate(code[:-1]))
     return (10 - total % 10) % 10 == int(code[-1])

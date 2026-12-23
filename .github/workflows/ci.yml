@@ -1,5 +1,7 @@
 name: ci
 on: [push, pull_request]
+permissions:
+  contents: read
 jobs:
   test:
     runs-on: ubuntu-latest
@@ -12,8 +14,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python-version }}
-      - name: Smoke test with synthetic examples
-        run: |
-          python3 skills/music-catalog-guard/scripts/catalog_guard.py skills/music-catalog-guard/examples/source.csv skills/music-catalog-guard/examples/target.csv || test $? -eq 1
-      - name: Benchmark smoke
-        run: python3 skills/music-catalog-guard/scripts/benchmark.py --help || true
+      - name: Verify snapshot counts, identifiers and exit codes
+        run: python3 -m unittest discover -s tests -v
+      - name: Check synthetic benchmark counts
+        run: python3 skills/music-catalog-guard/scripts/benchmark.py --size 1000
