@@ -1,0 +1,7 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "Music Catalog Guard"
+authors:
+  - name: "NeuroKai"
+repository-code: "https://github.com/NeuroKai/music-catalog-guard"
+license: MIT
