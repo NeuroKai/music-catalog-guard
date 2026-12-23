@@ -47,6 +47,43 @@ class GuardianTests(unittest.TestCase):
         self.assertEqual(report["findings"][0]["status"], "ambiguous_occurrence")
         self.assertEqual(report["findings"][0]["target_records"], [1, 2])
 
+    def test_track_isrc_alias_on_either_side(self):
+        source = SKILL / "examples" / "source.csv"
+        original = source.read_text(encoding="utf-8")
+        expected = compare(load(source), load(source))
+        with tempfile.TemporaryDirectory() as work:
+            alias = Path(work) / "alias.csv"
+            for header in ("track_isrc", "TRACK_ISRC"):
+                alias.write_text(original.replace("isrc,", header + ",", 1), encoding="utf-8")
+                for left, right in ((alias, source), (source, alias)):
+                    with self.subTest(header=header, lhs=left.name):
+                        result = subprocess.run(
+                            [sys.executable, str(SKILL / "scripts" / "catalog_guard.py"),
+                             str(left), str(right)],
+                            check=False, text=True, capture_output=True,
+                        )
+                        self.assertEqual(result.returncode, 0, result.stderr)
+                        self.assertEqual(json.loads(result.stdout), expected)
+
+    def test_track_isrc_alias_is_exact_and_unambiguous(self):
+        source = SKILL / "examples" / "source.csv"
+        rows = source.read_text(encoding="utf-8").splitlines()
+        with tempfile.TemporaryDirectory() as work:
+            candidate = Path(work) / "candidate.csv"
+            candidate.write_text(
+                rows[0] + ",track_isrc\n" +
+                "\n".join(row + "," + row.split(",", 1)[0] for row in rows[1:]) + "\n",
+                encoding="utf-8",
+            )
+            with self.assertRaisesRegex(ValueError, "^Ambiguous column: isrc$"):
+                load(candidate)
+            candidate.write_text(
+                "\n".join(rows).replace("isrc,", "track_isrc_extra,", 1) + "\n",
+                encoding="utf-8",
+            )
+            with self.assertRaisesRegex(ValueError, "^Both ISRC and UPC/EAN columns are required$"):
+                load(candidate)
+
     def test_cli_exit_codes_and_example_counts(self):
         def cli(source, target):
             return subprocess.run(
