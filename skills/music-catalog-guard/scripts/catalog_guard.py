@@ -9,7 +9,7 @@ from isrc import normalize_isrc
 from upc import is_valid_upc, is_valid_ean13
 
 FIELDS = ("title", "artist", "release", "version", "track_number")
-ALIASES = {"isrc": ("isrc",), "upc": ("upc", "ean", "barcode", "upc/ean"),
+ALIASES = {"isrc": ("isrc", "track_isrc"), "upc": ("upc", "ean", "barcode", "upc/ean"),
            "title": ("title", "track", "track title"), "artist": ("artist", "track artist"),
            "release": ("release", "album", "release title"), "version": ("version",),
            "track_number": ("track_number", "track number", "track no")}

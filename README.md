@@ -32,6 +32,10 @@ python3 skills/music-catalog-guard/scripts/catalog_guard.py \
 
 The sample returns **exit 1** with one unchanged recording and one missing from the target. Compare the source with itself for **exit 0** and two unchanged recordings. Malformed input returns **exit 2** with a diagnostic on standard error.
 
+Each snapshot needs one ISRC header (`isrc` or `track_isrc`) and one barcode header
+(`upc`, `ean`, `barcode`, or `upc/ean`). Header names are case-insensitive.
+Two headers for the same identifier are ambiguous even if the values agree.
+
 The auditor matches a normalized ISRC and a zero-padded barcode. It checks ASCII identifiers before converting letters to uppercase. A 12-digit UPC and its 13-digit form with a leading zero match. Missing metadata still requires review.
 
 [Expected JSON for the example](examples/expected-report.json) · [Verification runs](https://github.com/NeuroKai/music-catalog-guard/actions/workflows/ci.yml)
