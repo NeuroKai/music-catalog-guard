@@ -1,0 +1,45 @@
+{
+  "schema_version": "0.1",
+  "source_records": 2,
+  "target_records": 1,
+  "counts": {
+    "unchanged_observed": 1,
+    "metadata_review": 0,
+    "missing_from_target": 1,
+    "target_only": 0,
+    "ambiguous_source": 0,
+    "ambiguous_target": 0,
+    "invalid_source": 0,
+    "invalid_target": 0
+  },
+  "status": "review_required",
+  "findings": [
+    {
+      "status": "unchanged_observed",
+      "source_records": [
+        1
+      ],
+      "target_records": [
+        1
+      ],
+      "details": {
+        "different_fields": [],
+        "unobserved_fields": []
+      }
+    },
+    {
+      "status": "missing_from_target",
+      "source_records": [
+        2
+      ],
+      "target_records": [],
+      "details": {
+        "same_isrc_other_release_candidates": []
+      }
+    }
+  ],
+  "limitations": [
+    "Snapshot comparison only; no DSP delivery, availability, ownership, stream continuity or takedown readiness is verified.",
+    "Matching identifiers are not proof of recording identity. Review evidence with authorized humans."
+  ]
+}

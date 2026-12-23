@@ -15,15 +15,15 @@ False
 
 import re
 
-_ISRC_RE = re.compile(r"^[A-Z]{2}[A-Z0-9]{3}\d{7}$")
+_ISRC_RE = re.compile(r"^[A-Z]{2}[A-Z0-9]{3}[0-9]{7}$")
 
 
 def normalize_isrc(code: str) -> str:
     """Return the canonical 12-character form, or raise ValueError."""
-    cleaned = re.sub(r"[\s-]", "", code or "").upper()
-    if not _ISRC_RE.match(cleaned):
+    cleaned = re.sub(r"[\s-]", "", code or "")
+    if not cleaned.isascii() or not _ISRC_RE.fullmatch(cleaned.upper()):
         raise ValueError(f"Invalid ISRC: {code!r}")
-    return cleaned
+    return cleaned.upper()
 
 
 def is_valid_isrc(code: str) -> bool:
