@@ -19,8 +19,13 @@ def norm(value):
 
 def load(path):
     with open(path, encoding="utf-8-sig", newline="") as f:
+        start = f.tell()
+        while f.read(1) == "\ufeff":
+            start = f.tell()
+        # Remove repeated leading BOMs before CSV parsing, including before a quoted header.
+        f.seek(start)
         sample = f.read(8192)
-        f.seek(0)
+        f.seek(start)
         try:
             dialect = csv.Sniffer().sniff(sample, delimiters=",;\t")
         except csv.Error:

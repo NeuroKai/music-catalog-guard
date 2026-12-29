@@ -47,6 +47,18 @@ class GuardianTests(unittest.TestCase):
         self.assertEqual(report["findings"][0]["status"], "ambiguous_occurrence")
         self.assertEqual(report["findings"][0]["target_records"], [1, 2])
 
+    def test_repeated_leading_boms_before_quoted_header(self):
+        text = '\"isrc\",upc,title\nUSRC12600001,036000291452,First Light\n'
+        expected = [{"record": 1, "values": {
+            "isrc": "USRC12600001", "upc": "036000291452", "title": "First Light",
+        }}]
+        with tempfile.TemporaryDirectory() as work:
+            path = Path(work) / "export.csv"
+            for count in range(4):
+                with self.subTest(bom_count=count):
+                    path.write_text("\ufeff" * count + text, encoding="utf-8")
+                    self.assertEqual(load(path), expected)
+
     def test_track_isrc_alias_on_either_side(self):
         source = SKILL / "examples" / "source.csv"
         original = source.read_text(encoding="utf-8")
